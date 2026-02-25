@@ -1,0 +1,38 @@
+{
+    "timeZone": "America/New_York",
+    "dependencies": {},
+    "exceptionLogging": "STACKDRIVER",
+    "runtimeVersion": "V8",
+    "oauthScopes": [
+        "https://www.googleapis.com/auth/gmail.addons.current.message.readonly",
+        "https://www.googleapis.com/auth/gmail.addons.execute",
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/gmail.labels",
+        "https://www.googleapis.com/auth/tasks",
+        "https://www.googleapis.com/auth/script.external_request",
+        "https://www.googleapis.com/auth/script.locale",
+        "https://www.googleapis.com/auth/script.scriptapp"
+    ],
+    "urlFetchWhitelist": [
+        "https://generativelanguage.googleapis.com/",
+        "https://tasks.googleapis.com/"
+    ],
+    "addOns": {
+        "common": {
+            "name": "ApplyRadar",
+            "logoUrl": "https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_32dp.png",
+            "useLocaleFromApp": true,
+            "homepageTrigger": {
+                "runFunction": "onHomepage"
+            }
+        },
+        "gmail": {
+            "contextualTriggers": [
+                {
+                    "unconditional": {},
+                    "onTriggerFunction": "onGmailMessage"
+                }
+            ]
+        }
+    }
+}
